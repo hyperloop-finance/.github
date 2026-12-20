@@ -16,7 +16,7 @@ Hyperloop is building infrastructure that lets borrowers, asset holders and trad
 
 ## Product roadmap
 
-### 01 · Awakening — Non-liquidative lending
+### 01 · Awakening — Non-liquidative lending protocol
 
 **On testnet.** Our first product pairs each fixed-rate loan with a put that expires when the loan comes due. The put is designed to cover a collateral shortfall at maturity, so borrowers can ride out price swings and keep the upside.
 
