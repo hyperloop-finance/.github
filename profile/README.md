@@ -1,39 +1,49 @@
 # Hyperloop Finance
 
-**Fixed-rate credit for Bitcoin holders, without interim liquidation.**
+**The Universal Option Layer for loans, spots and perps.**
 
-[Launch app](https://app.hyperloop-fi.xyz/markets) · [Smart contracts](https://github.com/hyperloop-finance/awakening-contracts) · [Whitepaper](https://github.com/hyperloop-finance/awakening-whitepaper/blob/main/Whitepaper.pdf) · [Website](https://www.hyperloop-fi.xyz/) · [X](https://x.com/hyperloop_fi_)
+[Try Awakening](https://app.hyperloop-fi.xyz/markets) · [Contracts](https://github.com/hyperloop-finance/awakening-contracts) · [Whitepaper](https://github.com/hyperloop-finance/awakening-whitepaper/blob/main/Whitepaper.pdf) · [Website](https://www.hyperloop-fi.xyz/) · [X](https://x.com/hyperloop_fi_)
 
-A treasury that borrows for 90 days needs to know what it owes on day 90. In a typical margin loan, a price drop on day 30 can force a sale even if Bitcoin recovers before the loan comes due.
+Hyperloop is building infrastructure that lets borrowers, asset holders and traders add option protection directly to their positions. We’re starting with Bitcoin-backed loans.
 
-**Awakening** pairs each loan with a put option that expires at the loan’s maturity. The borrower can keep the position open through price swings. The put is designed to cover a shortfall if the collateral is worth less than the protected amount at maturity.
+## What options make possible
 
-## Try Awakening
+| Market | Use case |
+| --- | --- |
+| **Loans** | Borrow against BTC without a price drop forcing a sale before maturity. |
+| **Spot** | Set a floor on the value of a holding at expiry while retaining upside. |
+| **Perps** | Buy a put to hedge a long position or a call to hedge a short position. |
 
-| Network | Chain ID | Testnet app |
-| --- | ---: | --- |
-| Arbitrum Sepolia | 421614 | [Open markets](https://app.hyperloop-fi.xyz/markets) |
-| Robinhood Chain Testnet | 46630 | [Open markets](https://app.hyperloop-fi.xyz/robinhood/markets) |
+## Product roadmap
 
-Start with the faucet, sign a borrow or lend offer, then follow a fill from escrow through option attribution to your position. A signed offer alone does not move funds.
+### 01 · Awakening — Non-liquidative lending
 
-> **Testnet only.** The app uses test assets and simulated put protection. Deribit quotes may inform a simulation. No exchange option is purchased and no real funds are protected. The protocol has not been independently audited or deployed to mainnet.
+**On testnet.** Our first product pairs each fixed-rate loan with a put that expires when the loan comes due. The put is designed to cover a collateral shortfall at maturity, so borrowers can ride out price swings and keep the upside.
 
-## How a loan works
+[Arbitrum Sepolia ↗](https://app.hyperloop-fi.xyz/markets) · [Robinhood Chain Testnet ↗](https://app.hyperloop-fi.xyz/robinhood/markets)
 
-1. **Agree on terms.** Borrowers and lenders sign offers for a fixed maturity. The fill determines the proceeds and the amount due.
-2. **Match protection.** The contracts hold the funds and collateral while a keeper submits the option terms. A Put Attribution Token (PAT) links those terms to the loan.
-3. **Settle at maturity.** The borrower can repay to recover collateral. If debt remains unpaid, the settlement process accounts for collateral and any funded option proceeds.
+> Both testnets use test assets and simulated puts. No exchange options are purchased. Awakening has not been independently audited or deployed to mainnet.
 
-Awakening builds on [Morpho Midnight](https://github.com/morpho-org/midnight) and adds per-loan collateral and option attribution.
+### 02 · On-chain collar loans
 
-## Explore the work
+**Planned.** Borrowers could sell a call against their BTC to help pay for the protective put. The call strike sets the trade-off. A lower strike generally earns a larger premium but caps the borrower’s gains sooner.
 
-| Project | What to look at | Stage |
-| --- | --- | --- |
-| [Awakening Contracts](https://github.com/hyperloop-finance/awakening-contracts) | Solidity implementation, tests and deployment addresses | Dual testnet |
-| [Awakening Whitepaper](https://github.com/hyperloop-finance/awakening-whitepaper) | Payoff model, worked examples and settlement assumptions | Technical paper |
-| [Option Market](https://github.com/hyperloop-finance/option-market) | How Uniswap v3 liquidity providers could underwrite term puts | Research |
-| [X Chain](https://github.com/hyperloop-finance/x-chain) | Proposed Ethereum L2 for lending and derivatives settlement | Design proposal |
+[Collar mechanics and examples](https://github.com/hyperloop-finance/awakening-whitepaper#extensions-zero-coupon-and-collared-products)
+
+### 03 · Hyperloop Option Market
+
+**Research.** Every Awakening loan needs a put. A collar also needs a buyer for the call. We plan to build our own market to match these orders, then open it to spot holders and perps traders.
+
+Our first design lets **Uniswap v3 LPs** commit capital to write puts and earn premiums. We are also exploring how **Aave suppliers** and **Hyperliquid liquidity providers** could participate.
+
+[Option Market research](https://github.com/hyperloop-finance/option-market)
+
+### 04 · Hyperloop X Chain
+
+**Proposed.** A dedicated Ethereum L2 built with Arbitrum technology would let loans, options, spot trades and perpetuals settle on the same chain. The design includes research into **post-quantum signatures** for accounts and signed orders.
+
+[X Chain design and post-quantum roadmap](https://github.com/hyperloop-finance/x-chain#post-quantum-security)
+
+---
 
 Hong Kong · [deal@hyperloop-fi.xyz](mailto:deal@hyperloop-fi.xyz) · [Brand assets](https://github.com/hyperloop-finance/brand-assets)
