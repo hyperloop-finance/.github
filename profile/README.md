@@ -1,35 +1,39 @@
 # Hyperloop Finance
 
-**A non-liquidative lending protocol pairing each loan with a matching put option.**
+**Fixed-rate credit for Bitcoin holders, without interim liquidation.**
 
----
+[Launch app](https://app.hyperloop-fi.xyz/markets) · [Smart contracts](https://github.com/hyperloop-finance/awakening-contracts) · [Whitepaper](https://github.com/hyperloop-finance/awakening-whitepaper/blob/main/Whitepaper.pdf) · [Website](https://www.hyperloop-fi.xyz/) · [X](https://x.com/hyperloop_fi_)
 
-Long-duration BTC holders — treasuries, family offices, listed-company shareholders — need liquidity against their collateral without the path-dependent risk of forced liquidation. Traditional DeFi lending refuses this demand; it gets served bilaterally over-the-counter, expensively.
+A treasury that borrows for 90 days needs to know what it owes on day 90. In a typical margin loan, a price drop on day 30 can force a sale even if Bitcoin recovers before the loan comes due.
 
-Hyperloop brings this market on-chain.
+**Awakening** pairs each loan with a put option that expires at the loan’s maturity. The borrower can keep the position open through price swings. The put is designed to cover a shortfall if the collateral is worth less than the protected amount at maturity.
 
-## What we're building
+## Try Awakening
 
-**[Awakening](https://github.com/hyperloop-finance/awakening-core)** — a non-liquidative, fixed-rate, fixed-maturity lending protocol on EVM.
+| Network | Chain ID | Testnet app |
+| --- | ---: | --- |
+| Arbitrum Sepolia | 421614 | [Open markets](https://app.hyperloop-fi.xyz/markets) |
+| Robinhood Chain Testnet | 46630 | [Open markets](https://app.hyperloop-fi.xyz/robinhood/markets) |
 
-- **Non-liquidative.** Borrowers are never subject to interim liquidation during the term of a loan. Lender principal is protected by a put option attributed to each loan at origination — if the collateral terminates below strike at maturity, the put pays out and the lender receives the full notional. There is no oracle path during the loan term that triggers forced action on borrower positions.
+Start with the faucet, sign a borrow or lend offer, then follow a fill from escrow through option attribution to your position. A signed offer alone does not move funds.
 
-- **Fixed-rate, fixed-maturity.** Every market has a defined maturity date and a strike. Interest rates are discovered through offer-based order matching, not variable pool utilization curves. A 90-day loan against a 90-day put is one product, not two.
+> **Testnet only.** The app uses test assets and simulated put protection. Deribit quotes may inform a simulation. No exchange option is purchased and no real funds are protected. The protocol has not been independently audited or deployed to mainnet.
 
-- **Options routed from real venues.** Puts are sourced and attributed at fill-time from established option markets:
-  - **[Deribit](https://www.deribit.com/)** — via qualified custodian attestation (institutional put liquidity)
-  - **[Derive](https://www.derive.xyz/)** — on-chain native, no attestation needed
-  - Internal put writer pool as fallback for maturities/strikes not listed elsewhere
+## How a loan works
 
-  Makers hedge externally on these venues and quote against the net funding cost — Awakening does not create option liquidity, it routes existing option liquidity into non-liquidative credit.
+1. **Agree on terms.** Borrowers and lenders sign offers for a fixed maturity. The fill determines the proceeds and the amount due.
+2. **Match protection.** The contracts hold the funds and collateral while a keeper submits the option terms. A Put Attribution Token (PAT) links those terms to the loan.
+3. **Settle at maturity.** The borrower can repay to recover collateral. If debt remains unpaid, the settlement process accounts for collateral and any funded option proceeds.
 
-- **Built on [Morpho Midnight](https://github.com/morpho-org/midnight).** We inherit Midnight's offer-based market primitive (isolated, immutable, permissionlessly created markets) and add the put attribution token (PAT) layer that eliminates interim liquidation.
+Awakening builds on [Morpho Midnight](https://github.com/morpho-org/midnight) and adds per-loan collateral and option attribution.
 
-*Status: under active development. Not audited. Not deployed to any mainnet.*
+## Explore the work
 
-## Connect
+| Project | What to look at | Stage |
+| --- | --- | --- |
+| [Awakening Contracts](https://github.com/hyperloop-finance/awakening-contracts) | Solidity implementation, tests and deployment addresses | Dual testnet |
+| [Awakening Whitepaper](https://github.com/hyperloop-finance/awakening-whitepaper) | Payoff model, worked examples and settlement assumptions | Technical paper |
+| [Option Market](https://github.com/hyperloop-finance/option-market) | How Uniswap v3 liquidity providers could underwrite term puts | Research |
+| [X Chain](https://github.com/hyperloop-finance/x-chain) | Proposed Ethereum L2 for lending and derivatives settlement | Design proposal |
 
-- Website — [hyperloop-fi.xyz](https://www.hyperloop-fi.xyz/)
-- Twitter — [@hyperloop_fi_](https://x.com/hyperloop_fi_)
-- Email — [deal@hyperloop-fi.xyz](mailto:deal@hyperloop-fi.xyz)
-- Based in Hong Kong
+Hong Kong · [deal@hyperloop-fi.xyz](mailto:deal@hyperloop-fi.xyz) · [Brand assets](https://github.com/hyperloop-finance/brand-assets)
