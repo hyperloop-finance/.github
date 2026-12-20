@@ -30,7 +30,7 @@ Hyperloop is building infrastructure that lets borrowers, asset holders and trad
 
 [Collar mechanics and examples](https://github.com/hyperloop-finance/awakening-whitepaper#extensions-zero-coupon-and-collared-products)
 
-### 03 · Hyperloop Option Market
+### 03 · On-chain option market
 
 **Research.** Every Awakening loan needs a put. A collar also needs a buyer for the call. We plan to build our own market to match these orders, then open it to spot holders and perps traders.
 
@@ -38,7 +38,7 @@ Our first design lets **Uniswap v3 LPs** commit capital to write puts and earn p
 
 [Option Market research](https://github.com/hyperloop-finance/option-market)
 
-### 04 · Hyperloop X Chain
+### 04 · X Chain
 
 **Proposed.** A dedicated Ethereum L2 built with Arbitrum technology would let loans, options, spot trades and perpetuals settle on the same chain. The design includes research into **post-quantum signatures** for accounts and signed orders.
 
